@@ -1,0 +1,12 @@
+{
+  "v": 2,
+  "door": "alphavantage",
+  "service": "Alpha Vantage market data",
+  "account": "Market data API key",
+  "upstream": "https://www.alphavantage.co",
+  "auth": {"type": "query", "param": "apikey", "credential": "alphavantage-market-data"},
+  "users": ["session"],
+  "rows": [
+    {"id": "alphavantage-query", "methods": ["GET"], "path": {"exact": "/query"}, "tier": "free"}
+  ]
+}

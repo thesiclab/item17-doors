@@ -1,0 +1,12 @@
+{
+  "v": 2,
+  "door": "linear",
+  "service": "Linear GraphQL API",
+  "account": "Linear workspace API key",
+  "upstream": "https://api.linear.app",
+  "auth": {"type": "header", "header": "Authorization", "credential": "linear-graphql-api"},
+  "users": ["session"],
+  "rows": [
+    {"id": "linear-graphql", "methods": ["POST"], "path": {"exact": "/graphql"}, "tier": "touch"}
+  ]
+}
