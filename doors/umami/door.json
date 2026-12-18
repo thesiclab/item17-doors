@@ -1,0 +1,13 @@
+{
+  "v": 2,
+  "door": "umami",
+  "service": "Umami Cloud analytics",
+  "account": "Umami Cloud API key",
+  "upstream": "https://api.umami.is",
+  "auth": {"type": "bearer", "credential": "umami-cloud-read"},
+  "users": ["session"],
+  "rows": [
+    {"id": "umami-websites", "methods": ["GET"], "path": {"exact": "/v1/websites"}, "tier": "free"}
+  ],
+  "test": {"method": "GET", "path": "/v1/websites", "expect": 200}
+}
