@@ -94,6 +94,16 @@ def main():
         return 1
 
     failed = False
+    try:
+        summaries = json.loads((root / "catalog.json").read_bytes())
+        if not isinstance(summaries, dict) or set(summaries) != {p.parent.name for p in manifests} or not all(
+                isinstance(text, str) and text.strip() == text and text and "\n" not in text and "\r" not in text
+                for text in summaries.values()):
+            raise ValueError("expected one single-line description per door")
+        scrub(summaries.values())
+    except (OSError, ValueError) as error:
+        print(f"catalog.json: {error}", file=sys.stderr)
+        failed = True
     for file in (root / "README.md", root / "CONTRIBUTING.md"):
         try:
             scrub((file.read_text(encoding="utf-8"),))

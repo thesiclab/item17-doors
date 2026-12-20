@@ -25,6 +25,8 @@ Opt-in v2 door templates for [Item 17](https://github.com/thesiclab/item17). A d
 
 ## Templates
 
+`catalog.json` provides the one-line descriptions shipped in Item 17's template picker.
+
 | Template | What it allows |
 | --- | --- |
 | [Alpha Vantage](doors/alphavantage/) | Read market data. |

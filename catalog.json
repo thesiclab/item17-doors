@@ -1,0 +1,8 @@
+{
+  "alphavantage": "Read market data from Alpha Vantage.",
+  "anthropic": "Use Anthropic Messages through the local Item 17 relay.",
+  "linear": "Run Linear GraphQL operations with individual approval.",
+  "openai-compatible": "Use a trusted OpenAI-compatible chat endpoint through the local Item 17 relay.",
+  "slack-web": "Read conversations and manage bot messages and reactions.",
+  "umami": "List websites visible to an Umami Cloud API key."
+}
