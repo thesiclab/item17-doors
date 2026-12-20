@@ -1,6 +1,7 @@
 """Check the public catalog with Item 17's v2 parser and publication rules."""
 
 import ipaddress
+import json
 import re
 import sys
 from pathlib import Path
@@ -55,10 +56,21 @@ def validate_template(manifest):
     readme = manifest.with_name("README.md")
     if manifest.is_symlink() or readme.is_symlink() or not readme.is_file():
         raise ValueError("expected regular door.json and README.md files")
-    door = doors.load(manifest)
+    doc = json.loads(manifest.read_bytes())
+    scrub(strings(doc))
+    if "api_mode" in doc:
+        if doc.pop("api_mode") not in ("chat_completions", "anthropic_messages"):
+            raise ValueError("unsupported provider API mode")
+    if doc.get("account") == "{{account}}":
+        doc["account"] = "Provider account"
+    if doc.get("upstream") == "https://{{host}}":
+        doc["upstream"] = "https://api.example.org"
+    auth = doc.get("auth")
+    if isinstance(auth, dict) and auth.get("credential") == "{{seal}}":
+        auth["credential"] = "provider-seal"
+    door = doors.parse(doc)
     if manifest.parent.name != door.name:
         raise ValueError("door name must match its directory")
-    scrub(strings(door.doc))
     host = urlsplit(door.upstream).hostname or ""
     if not door.upstream.startswith("https://") or host == "home.arpa" or host.endswith(LOCAL_SUFFIXES):
         raise ValueError("upstream must be a public HTTPS origin; adapters are not accepted here")

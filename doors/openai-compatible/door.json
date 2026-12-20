@@ -1,0 +1,14 @@
+{
+  "v": 2,
+  "door": "openai-compatible",
+  "service": "OpenAI-compatible API",
+  "account": "{{account}}",
+  "upstream": "https://{{host}}",
+  "auth": {"type": "bearer", "credential": "{{seal}}"},
+  "api_mode": "chat_completions",
+  "users": ["session"],
+  "rows": [
+    {"id": "openai-compatible-models", "methods": ["GET"], "path": {"exact": "/v1/models"}, "tier": "free"},
+    {"id": "openai-compatible-chat", "methods": ["POST"], "path": {"exact": "/v1/chat/completions"}, "tier": "free"}
+  ]
+}
