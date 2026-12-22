@@ -25,9 +25,13 @@ Opt-in v2 door templates for [Item 17](https://github.com/thesiclab/item17). A d
 
 ## Templates
 
+`catalog.json` provides the one-line descriptions shipped in Item 17's template picker.
+
 | Template | What it allows |
 | --- | --- |
 | [Alpha Vantage](doors/alphavantage/) | Read market data. |
+| [Anthropic](doors/anthropic/) | Run Anthropic Messages through the local provider relay. |
+| [OpenAI-compatible](doors/openai-compatible/) | Run stock chat completions through the local provider relay. |
 | [Linear GraphQL](doors/linear/) | Run workspace queries or mutations with individual approval. |
 | [Slack Web API](doors/slack-web/) | Read conversations and manage bot messages and reactions. |
 | [Umami Cloud](doors/umami/) | List websites visible to an analytics API key. |
