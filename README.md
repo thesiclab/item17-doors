@@ -21,7 +21,7 @@ Opt-in v2 door templates for [Item 17](https://github.com/thesiclab/item17). A d
 4. Review the plan and confirm it. If the referenced seal does not exist, the installer prompts for the credential without echoing it. Do not put credentials in `door.json`.
 5. Try the request in the template README. If you get a denial, check the method, path, caller, and tier. If the upstream refuses the call, check the credential and its provider permissions.
 
-`free` needs no approval beyond the caller's grant. `window` needs an open approval window. `touch` requires an individual approval. A row controls the HTTP method and path, not the query or body. Keep provider credentials narrowly scoped.
+`free` needs no approval beyond the caller's grant. `window` needs an open approval window. `touch` requires an individual approval. Templates use `free` for the reads and normal writes the door exists for; Item 17 still holds the key. Raise a row to `window` or `touch` in your copy to require approval. A row controls the HTTP method and path, not the query or body. Keep provider credentials narrowly scoped.
 
 ## Templates
 
@@ -32,7 +32,7 @@ Opt-in v2 door templates for [Item 17](https://github.com/thesiclab/item17). A d
 | [Alpha Vantage](doors/alphavantage/) | Read market data. |
 | [Anthropic](doors/anthropic/) | Run Anthropic Messages through the local provider relay. |
 | [OpenAI-compatible](doors/openai-compatible/) | Run stock chat completions through the local provider relay. |
-| [Linear GraphQL](doors/linear/) | Run workspace queries or mutations with individual approval. |
+| [Linear GraphQL](doors/linear/) | Run workspace queries and mutations the key permits. |
 | [Slack Web API](doors/slack-web/) | Read conversations and manage bot messages and reactions. |
 | [Umami Cloud](doors/umami/) | List websites visible to an analytics API key. |
 
