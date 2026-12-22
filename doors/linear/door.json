@@ -7,6 +7,6 @@
   "auth": {"type": "header", "header": "Authorization", "credential": "linear-graphql-api"},
   "users": ["session"],
   "rows": [
-    {"id": "linear-graphql", "methods": ["POST"], "path": {"exact": "/graphql"}, "tier": "touch"}
+    {"id": "linear-graphql", "methods": ["POST"], "path": {"exact": "/graphql"}, "tier": "free"}
   ]
 }

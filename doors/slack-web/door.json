@@ -11,12 +11,12 @@
     {"id": "slack-web-conversations-info", "methods": ["GET"], "path": {"exact": "/api/conversations.info"}, "tier": "free"},
     {"id": "slack-web-conversations-list", "methods": ["GET"], "path": {"exact": "/api/conversations.list"}, "tier": "free"},
     {"id": "slack-web-chat-get-permalink", "methods": ["GET"], "path": {"exact": "/api/chat.getPermalink"}, "tier": "free"},
-    {"id": "slack-web-conversations-history", "methods": ["GET"], "path": {"exact": "/api/conversations.history"}, "tier": "window"},
-    {"id": "slack-web-conversations-replies", "methods": ["GET"], "path": {"exact": "/api/conversations.replies"}, "tier": "window"},
-    {"id": "slack-web-chat-post", "methods": ["POST"], "path": {"exact": "/api/chat.postMessage"}, "tier": "window"},
-    {"id": "slack-web-chat-update", "methods": ["POST"], "path": {"exact": "/api/chat.update"}, "tier": "window"},
+    {"id": "slack-web-conversations-history", "methods": ["GET"], "path": {"exact": "/api/conversations.history"}, "tier": "free"},
+    {"id": "slack-web-conversations-replies", "methods": ["GET"], "path": {"exact": "/api/conversations.replies"}, "tier": "free"},
+    {"id": "slack-web-chat-post", "methods": ["POST"], "path": {"exact": "/api/chat.postMessage"}, "tier": "free"},
+    {"id": "slack-web-chat-update", "methods": ["POST"], "path": {"exact": "/api/chat.update"}, "tier": "free"},
     {"id": "slack-web-chat-delete", "methods": ["POST"], "path": {"exact": "/api/chat.delete"}, "tier": "touch"},
-    {"id": "slack-web-reactions-add", "methods": ["POST"], "path": {"exact": "/api/reactions.add"}, "tier": "window"},
-    {"id": "slack-web-reactions-remove", "methods": ["POST"], "path": {"exact": "/api/reactions.remove"}, "tier": "window"}
+    {"id": "slack-web-reactions-add", "methods": ["POST"], "path": {"exact": "/api/reactions.add"}, "tier": "free"},
+    {"id": "slack-web-reactions-remove", "methods": ["POST"], "path": {"exact": "/api/reactions.remove"}, "tier": "free"}
   ]
 }
